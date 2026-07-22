@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Prediction App</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #141e30, #243b55);
+        }
+
+        .container{
+            width: 400px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h1{
+            color: #243b55;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        input{
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input:focus{
+            border-color: #243b55;
+            outline: none;
+            box-shadow: 0px 0px 8px rgba(36,59,85,0.4);
+        }
+
+        button{
+            width: 100%;
+            padding: 14px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        button:hover{
+            background: #141e30;
+            transform: scale(1.03);
+        }
+
+        h2{
+            margin-top: 25px;
+            color: #141e30;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Salary Prediction</h1>
+
+        <form action="/predict" method="post">
+
+            <input type="text" name="experience" placeholder="Experience" required>
+
+            <input type="text" name="test_score" placeholder="Test Score" required>
+
+            <input type="text" name="interview_score" placeholder="Interview Score" required>
+
+            <button type="submit">Predict Salary</button>
+
+        </form>
+
+        <h2>{{ prediction_text }}</h2>
+
+    </div>
+
+</body>
+</html>
